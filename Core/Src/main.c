@@ -28,6 +28,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
+#include <inttypes.h>
 #include "menu.h"
 #include "motor.h"
 #include "reset_reason.h"
@@ -126,11 +127,17 @@ int main(void)
 	  motor_update();
 	  chip_temp_update();
 	  HAL_IWDG_Refresh(&hiwdg);
-	  if(HAL_GetTick()-last_temp_print>1000)
+	  if(HAL_GetTick()-last_temp_print>=1000)
 	  {
 		  last_temp_print=HAL_GetTick();
 		  int32_t t = chip_temp_get_t10();
-		  printf("VDDA: %lu mv, Chip: %ld.%ld C\r\n",chip_temp_get_vdda(),t/10,t%10);
+		  const char *sign = "";
+		  if(t<0)
+		  {
+			  sign = "-";
+			  t = -t;
+		  }
+		  printf("VDDA: %" PRIu32 " mv, Chip: %s%" PRId32 ".%" PRId32 " C\r\n",chip_temp_get_vdda(),sign,t/10,t%10);
 	  }
   }
   /* USER CODE END 3 */

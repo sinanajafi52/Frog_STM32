@@ -84,7 +84,7 @@ uint8_t status_update(uint8_t click) {
 			if (selecting == 2) {
 				return 1; //back
 			}
-			if (selecting == 3) {
+			if (selecting == 3 && !motor_is_running()) {
 				state = RUNNING;
 				motor_set_dir(dir);
 				motor_set_rpm(rpm);
