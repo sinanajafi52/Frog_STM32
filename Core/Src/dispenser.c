@@ -76,7 +76,7 @@ static void draw(int32_t selecting, uint8_t blink) {
 	}
 	display_send();
 }
-void dispensr_enter(void) {
+void dispenser_enter(void) {
 	state = SELECTING;
 	encoder_set_counter(0);
 	laststate = -1;

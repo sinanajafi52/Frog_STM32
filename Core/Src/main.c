@@ -27,8 +27,6 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "display.h"
-#include "encoder.h"
 #include <stdio.h>
 #include "menu.h"
 #include "motor.h"

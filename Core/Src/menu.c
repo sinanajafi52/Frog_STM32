@@ -48,7 +48,7 @@ void menu_update(void) {
 			}
 			if (page == 1) {
 				screen = SCR_DISPENSER;
-				dispensr_enter();
+				dispenser_enter();
 			}
 			if (page == 2)
 				screen = SCR_INFO;
