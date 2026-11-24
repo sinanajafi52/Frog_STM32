@@ -21,6 +21,7 @@ colour TFT shown here.*
 ## Where it stands
 
 All screens are done: the main menu, Status, Dispenser and the info page.
+There is also a watchdog, and the chip reports its own temperature over UART.
 
 - **Status**: set the speed (0–300 RPM) and the direction (CW/CCW), then start
   and stop the motor.
@@ -49,7 +50,7 @@ speed on the OLED. A new DRV8825 is on the way.
 | STEP           | PA2        | TIM2 channel 3 (PWM)  |
 | DIR            | PB12       | output                |
 | EN             | PB13       | output, low = enabled |
-| UART (debug)   | PA9 / PA10 | USART1                |
+| UART (debug)   | PA9 / PA10 | USART1, 115200 baud   |
 
 ## How the code is split
 
@@ -63,7 +64,13 @@ and only offers a few functions in its header.
 - `menu`: decides which screen is shown and handles the main menu and info page
 - `status`: the Status screen (RPM, direction, start/stop)
 - `dispenser`: the Dispenser screen (RPM, ON/OFF time, the ON/OFF cycle)
-- `main.c`: just calls `menu_update()` and `motor_update()` in the loop
+- `chip_temp`: reads the internal temperature sensor and VREFINT with ADC1 once
+  a second and works out VDDA and the chip temperature from them
+- `reset_reason`: checks at startup why the chip was reset (power, button,
+  software or watchdog) and clears the reset flags
+- `main.c`: sets everything up and prints the reset reason, then in the loop
+  calls `menu_update()`, `motor_update()` and `chip_temp_update()`, feeds the
+  watchdog and prints VDDA and the chip temperature once a second
 
 Each screen has the same two functions: `x_enter()` is called once when the
 menu opens it, and `x_update(click)` is called every loop and returns 1 when
@@ -85,6 +92,9 @@ BACK is pressed.
   moment the current phase started. ON and OFF times are at least 1 s, so the
   motor can never be switched on and off on every loop.
 - The OLED is only redrawn when something on the screen changed.
+- The independent watchdog (IWDG) resets the chip if the main loop hangs for
+  about 1 s. It is frozen while the debugger halts the CPU, so breakpoints
+  don't trigger a reset.
 - Every feature went through its own branch and pull request before merging.
 
 ## Building
@@ -96,6 +106,6 @@ sits in `Drivers/u8g2`.
 ## Next
 
 - Test the motor once the new driver arrives
-- Code cleanup (naming, braces, constants)
+- Move the remaining magic numbers into constants
 - Save the settings to flash
 - Port the main loop to FreeRTOS
