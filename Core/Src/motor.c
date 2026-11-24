@@ -105,7 +105,7 @@ void motor_update(void)
 			{
 				HAL_GPIO_WritePin(EN_GPIO_Port,EN_Pin,GPIO_PIN_RESET);
 				delay_us(5);
-				__HAL_TIM_SET_COUNTER(&htim2,0);
+				HAL_TIM_GenerateEvent(&htim2,TIM_EVENTSOURCE_UPDATE);
 				HAL_TIM_PWM_Start(&htim2,TIM_CHANNEL_3);
 				running=1;
 			}
