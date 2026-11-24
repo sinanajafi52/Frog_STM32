@@ -37,24 +37,27 @@ static void draw(int32_t selecting, uint8_t blink) {
 		display_item(75, 55, "START", (selecting == 3) ? 1 : 0);
 		break;
 	case EDIT_RPM:
-		if (blink)
+		if (blink) {
 			display_item(5, 15, buf, 1);
+		}
 		display_item(5, 30, (dir == 1) ? "DIR:  CW" : "DIR:  CCW", 0);
 		display_item(5, 55, "BACK", 0);
 		display_item(75, 55, "START", 0);
 		break;
 	case EDIT_DIR:
 		display_item(5, 15, buf, 0);
-		if (blink)
+		if (blink) {
 			display_item(5, 30, (dir == 1) ? "DIR:  CW" : "DIR:  CCW", 1);
+		}
 		display_item(5, 55, "BACK", 0);
 		display_item(75, 55, "START", 0);
 		break;
 	case RUNNING:
 		display_item(5, 15, buf, 0);
 		display_item(5, 30, (dir == 1) ? "DIR:  CW" : "DIR:  CCW", 0);
-		if (blink)
+		if (blink) {
 			display_item(45, 55, "STOP", 1);
+		}
 		break;
 	}
 	display_send();
@@ -64,8 +67,9 @@ uint8_t status_update(uint8_t click) {
 	uint8_t blink = (HAL_GetTick() / 500) % 2;
 	int32_t count = encoder_get_counter();
 	int32_t selecting = count % 4;
-	if (selecting < 0)
+	if (selecting < 0) {
 		selecting += 4;
+	}
 	switch (state) {
 	case SELECTING:
 		if (click) {
@@ -77,8 +81,9 @@ uint8_t status_update(uint8_t click) {
 				state = EDIT_DIR;
 				encoder_set_counter(dir);
 			}
-			if (selecting == 2)
+			if (selecting == 2) {
 				return 1; //back
+			}
 			if (selecting == 3) {
 				state = RUNNING;
 				motor_set_dir(dir);

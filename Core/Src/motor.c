@@ -46,7 +46,10 @@ void motor_stop(void)
 
 void motor_set_dir(uint8_t new_dir)
 {
-	if(en||running) return;
+	if(en||running)
+	{
+		return;
+	}
 	dir = new_dir;
 	HAL_GPIO_WritePin(DIR_GPIO_Port,DIR_Pin,dir ? GPIO_PIN_SET : GPIO_PIN_RESET);
 }
@@ -54,7 +57,10 @@ void motor_set_dir(uint8_t new_dir)
 void motor_set_rpm(uint16_t rpm)
 {
 	target_rpm = rpm;
-	if(target_rpm > MAX_RPM) target_rpm = MAX_RPM;
+	if(target_rpm > MAX_RPM)
+	{
+		target_rpm = MAX_RPM;
+	}
 }
 
 void motor_update(void)
@@ -68,7 +74,10 @@ void motor_update(void)
 		wanted= (en==1 ) ? target_rpm: 0;
 		if(now_rpm> wanted)
 		{
-			if(wanted<RPM_LIMIT && now_rpm<RPM_LIMIT) now_rpm= wanted;
+			if(wanted<RPM_LIMIT && now_rpm<RPM_LIMIT)
+			{
+				now_rpm= wanted;
+			}
 			else
 			{
 				now_rpm--;
@@ -76,7 +85,10 @@ void motor_update(void)
 		}
 		else if(now_rpm<wanted)
 		{
-			if(wanted<RPM_LIMIT && now_rpm<RPM_LIMIT) now_rpm= wanted;
+			if(wanted<RPM_LIMIT && now_rpm<RPM_LIMIT)
+			{
+				now_rpm= wanted;
+			}
 			else if(now_rpm<RPM_LIMIT && wanted >=RPM_LIMIT)
 			{
 				now_rpm=RPM_LIMIT;
