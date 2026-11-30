@@ -95,7 +95,7 @@ int main(void)
   SystemClock_Config();
 
   /* USER CODE BEGIN SysInit */
-
+  __HAL_DBGMCU_FREEZE_IWDG();
   /* USER CODE END SysInit */
 
   /* Initialize all configured peripherals */
@@ -108,7 +108,6 @@ int main(void)
   MX_ADC1_Init();
   /* USER CODE BEGIN 2 */
 
-  __HAL_DBGMCU_FREEZE_IWDG();
   reset_reason_init();
   printf("\r\n RESET REASON:%s\r\n",reset_reason_get());
   menu_init();
