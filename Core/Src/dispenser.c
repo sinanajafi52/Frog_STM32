@@ -42,8 +42,9 @@ static void draw(int32_t selecting, uint8_t blink) {
 		display_item(75, 58, "START", selecting == 4);
 		break;
 	case EDIT_RPM:
-		if (blink)
+		if (blink) {
 			display_item(5, 12, buf_rpm, 1);
+		}
 		display_item(5, 26, buf_on, 0);
 		display_item(5, 40, buf_off, 0);
 		display_item(5, 58, "BACK", 0);
@@ -51,8 +52,9 @@ static void draw(int32_t selecting, uint8_t blink) {
 		break;
 	case EDIT_ON:
 		display_item(5, 12, buf_rpm, 0);
-		if (blink)
+		if (blink) {
 			display_item(5, 26, buf_on, 1);
+		}
 		display_item(5, 40, buf_off, 0);
 		display_item(5, 58, "BACK", 0);
 		display_item(75, 58, "START", 0);
@@ -60,8 +62,9 @@ static void draw(int32_t selecting, uint8_t blink) {
 	case EDIT_OFF:
 		display_item(5, 12, buf_rpm, 0);
 		display_item(5, 26, buf_on, 0);
-		if (blink)
+		if (blink) {
 			display_item(5, 40, buf_off, 1);
+		}
 		display_item(5, 58, "BACK", 0);
 		display_item(75, 58, "START", 0);
 		break;
@@ -70,13 +73,14 @@ static void draw(int32_t selecting, uint8_t blink) {
 		display_item(5, 12, buf_rpm, 0);
 		display_item(5, 26, buf_on, 0);
 		display_item(5, 40, buf_off, 0);
-		if (blink)
+		if (blink) {
 			display_item(45, 58, "STOP", 1);
+		}
 		break;
 	}
 	display_send();
 }
-void dispensr_enter(void) {
+void dispenser_enter(void) {
 	state = SELECTING;
 	encoder_set_counter(0);
 	laststate = -1;
@@ -84,8 +88,9 @@ void dispensr_enter(void) {
 uint8_t dispenser_update(uint8_t click) {
 	int32_t count = encoder_get_counter();
 	int32_t selecting = count % 5;
-	if (selecting < 0)
+	if (selecting < 0) {
 		selecting += 5;
+	}
 	uint8_t blink = (HAL_GetTick() / 500) % 2;
 	switch (state) {
 	case SELECTING:

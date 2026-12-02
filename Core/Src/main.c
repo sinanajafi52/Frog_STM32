@@ -27,9 +27,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "display.h"
-#include "encoder.h"
 #include <stdio.h>
+#include <inttypes.h>
 #include "menu.h"
 #include "motor.h"
 #include "reset_reason.h"
@@ -96,7 +95,7 @@ int main(void)
   SystemClock_Config();
 
   /* USER CODE BEGIN SysInit */
-
+  __HAL_DBGMCU_FREEZE_IWDG();
   /* USER CODE END SysInit */
 
   /* Initialize all configured peripherals */
@@ -109,7 +108,6 @@ int main(void)
   MX_ADC1_Init();
   /* USER CODE BEGIN 2 */
 
-  __HAL_DBGMCU_FREEZE_IWDG();
   reset_reason_init();
   printf("\r\n RESET REASON:%s\r\n",reset_reason_get());
   menu_init();
@@ -128,11 +126,17 @@ int main(void)
 	  motor_update();
 	  chip_temp_update();
 	  HAL_IWDG_Refresh(&hiwdg);
-	  if(HAL_GetTick()-last_temp_print>1000)
+	  if(HAL_GetTick()-last_temp_print>=1000)
 	  {
 		  last_temp_print=HAL_GetTick();
 		  int32_t t = chip_temp_get_t10();
-		  printf("VDDA: %lu mv, Chip: %ld.%ld C\r\n",chip_temp_get_vdda(),t/10,t%10);
+		  const char *sign = "";
+		  if(t<0)
+		  {
+			  sign = "-";
+			  t = -t;
+		  }
+		  printf("VDDA: %" PRIu32 " mv, Chip: %s%" PRId32 ".%" PRId32 " C\r\n",chip_temp_get_vdda(),sign,t/10,t%10);
 	  }
   }
   /* USER CODE END 3 */

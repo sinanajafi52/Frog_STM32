@@ -20,8 +20,9 @@ static int32_t lastcount = -1;
 static uint8_t redraw = 1;
 static uint8_t wrap(int32_t count, uint8_t n) {
 	int32_t p = count % n;
-	if (p < 0)
+	if (p < 0) {
 		p = p + n;
+	}
 	return p;
 }
 
@@ -48,10 +49,11 @@ void menu_update(void) {
 			}
 			if (page == 1) {
 				screen = SCR_DISPENSER;
-				dispensr_enter();
+				dispenser_enter();
 			}
-			if (page == 2)
+			if (page == 2) {
 				screen = SCR_INFO;
+			}
 			encoder_set_counter(0);
 			redraw = 1;
 			break;
@@ -86,10 +88,12 @@ void menu_update(void) {
 	case SCR_INFO: {
 		uint8_t page = wrap(count, 2);
 		if (click) {
-			if (page == 0)
+			if (page == 0) {
 				screen = SCR_MAIN;
-			if (page == 1)
+			}
+			if (page == 1) {
 				NVIC_SystemReset();
+			}
 			encoder_set_counter(0);
 			redraw = 1;
 			break;

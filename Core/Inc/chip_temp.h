@@ -8,6 +8,8 @@
 #ifndef INC_CHIP_TEMP_H_
 #define INC_CHIP_TEMP_H_
 
+#include <stdint.h>
+
 void chip_temp_init(void);
 void chip_temp_update(void);
 int32_t chip_temp_get_t10(void);
