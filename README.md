@@ -103,6 +103,10 @@ Open the project in STM32CubeIDE 1.19. The pin and clock setup is in `PUMP.ioc`.
 The display uses [u8g2](https://github.com/olikraus/u8g2) (BSD-2-Clause), which
 sits in `Drivers/u8g2`.
 
+## Tools
+- [`tools/pump_logger`](tools/pump_logger): Python tool that logs the UART output
+  (VDDA, chip temperature) to CSV and plots it with a moving average.
+
 ## Next
 
 - Test the motor once the new driver arrives
